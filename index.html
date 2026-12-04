@@ -1,0 +1,1361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+
+<title>Crestfield University</title>
+
+<style>
+:root{
+--navy:#102b46;
+--blue:#1769aa;
+--gold:#e4ad42;
+--light:#f3f6fa;
+--white:#ffffff;
+--ink:#243447;
+--muted:#64748b;
+--line:#dce4ec;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--white);
+color:var(--ink);
+line-height:1.6;
+}
+body.dark{
+--white:#14283b;
+--light:#0d2032;
+--ink:#e8eef5;
+--muted:#b5c2cf;
+--line:#345067;
+}
+a{text-decoration:none;color:inherit}
+.wrap{width:92%;max-width:1150px;margin:auto}
+img{width:100%;display:block;object-fit:cover}
+
+/* TOP BAR */
+.topline{
+background:#091d30;
+color:white;
+padding:8px 0;
+font-size:12px;
+}
+.topline .wrap{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:8px;
+}
+
+/* NAVIGATION */
+header{
+background:var(--navy);
+color:white;
+position:sticky;
+top:0;
+z-index:30;
+box-shadow:0 3px 15px #0002;
+}
+.nav{
+min-height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+font-size:17px;
+}
+.crest{
+width:43px;
+height:43px;
+border:2px solid var(--gold);
+border-radius:9px;
+display:grid;
+place-items:center;
+color:var(--gold);
+font-size:18px;
+}
+.brand small{
+display:block;
+font-size:9px;
+letter-spacing:1px;
+color:#d7e4ef;
+}
+nav{
+display:flex;
+align-items:center;
+gap:13px;
+}
+nav a{
+color:white;
+font-size:13px;
+font-weight:bold;
+}
+nav a:hover{color:var(--gold)}
+.nav-actions{display:flex;gap:8px}
+.icon-btn,.menu-btn{
+background:transparent;
+border:1px solid #8495a5;
+color:white;
+padding:9px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+.menu-btn{display:none;font-size:20px}
+
+/* HERO */
+.hero{
+min-height:510px;
+display:flex;
+align-items:center;
+color:white;
+background:
+linear-gradient(100deg,#081f35ed,#0b2b4899),
+url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85')
+center/cover;
+}
+.hero-content{
+max-width:700px;
+padding:80px 0;
+}
+.kicker{
+color:var(--gold);
+font-size:12px;
+letter-spacing:2px;
+font-weight:bold;
+text-transform:uppercase;
+}
+.hero h1{
+font-size:clamp(38px,6vw,65px);
+line-height:1.1;
+margin:15px 0;
+}
+.hero p{
+font-size:17px;
+color:#edf3f8;
+max-width:650px;
+}
+.btn{
+display:inline-block;
+background:var(--gold);
+color:#182d40;
+padding:12px 20px;
+border:0;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+margin-top:18px;
+}
+.btn:hover{background:#f4c65f}
+.btn.outline{
+background:transparent;
+border:1px solid white;
+color:white;
+margin-left:8px;
+}
+
+/* GENERAL SECTIONS */
+section{padding:65px 0}
+.soft{background:var(--light)}
+.section-head{
+text-align:center;
+max-width:750px;
+margin:0 auto 32px;
+}
+.section-head h2{
+font-size:clamp(27px,4vw,38px);
+color:var(--ink);
+margin:8px 0;
+}
+.section-head p{color:var(--muted)}
+.section-head .kicker{color:#a9741d}
+
+/* ABOUT */
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:28px;
+align-items:center;
+}
+.about-photo{
+height:370px;
+border-radius:12px;
+}
+.info-panel{
+background:var(--light);
+padding:25px;
+border-radius:12px;
+}
+.info-panel h3{margin:0 0 7px;color:var(--ink)}
+.info-panel p{color:var(--muted);font-size:14px;margin-bottom:15px}
+.values{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:12px;
+margin-top:18px;
+}
+.value{
+background:var(--light);
+padding:17px 8px;
+text-align:center;
+border-radius:8px;
+font-weight:bold;
+}
+
+/* CARDS */
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:19px;
+}
+.card{
+background:var(--white);
+border:1px solid var(--line);
+border-radius:11px;
+overflow:hidden;
+box-shadow:0 4px 15px #102b460c;
+}
+.card img{height:190px}
+.card-body{padding:19px}
+.card h3{font-size:17px;color:var(--ink);margin-bottom:7px}
+.card p{font-size:14px;color:var(--muted);margin:6px 0}
+.tag{
+display:inline-block;
+background:#e8f1fa;
+color:#15558b;
+padding:4px 10px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+}
+.text-btn{
+background:none;
+border:0;
+color:#a36e17;
+font-weight:bold;
+cursor:pointer;
+padding:8px 0;
+}
+
+/* FACULTIES */
+.faculties{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
+}
+.faculty{
+background:var(--white);
+border:1px solid var(--line);
+padding:19px;
+border-radius:9px;
+}
+.faculty strong{color:var(--ink)}
+.faculty p{font-size:13px;color:var(--muted);margin-top:5px}
+
+/* FEES */
+.fee-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+.fee{
+background:var(--white);
+padding:25px 15px;
+text-align:center;
+border:1px solid var(--line);
+border-radius:11px;
+}
+.fee h3{color:var(--ink)}
+.amount{
+font-size:24px;
+font-weight:bold;
+color:#a16c16;
+margin:12px 0;
+}
+.fee p{color:var(--muted);font-size:13px}
+
+/* ADMISSIONS */
+.admission-grid{
+display:grid;
+grid-template-columns:.85fr 1.15fr;
+gap:22px;
+align-items:start;
+}
+.requirements{
+background:var(--navy);
+color:white;
+padding:25px;
+border-radius:11px;
+}
+.requirements h3{
+color:var(--gold);
+margin-bottom:8px;
+margin-top:15px;
+}
+.requirements h3:first-child{margin-top:0}
+.requirements p,.requirements li{
+font-size:14px;
+color:#e2eaf1;
+}
+.requirements ul{padding-left:20px}
+.requirements li{margin:7px 0}
+
+/* FORMS */
+form{
+background:var(--white);
+border:1px solid var(--line);
+border-radius:11px;
+padding:23px;
+}
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+}
+.field{
+display:flex;
+flex-direction:column;
+gap:5px;
+}
+.field.full{grid-column:1/-1}
+label{
+font-size:13px;
+font-weight:bold;
+color:var(--ink);
+}
+input,select,textarea{
+width:100%;
+padding:12px;
+border:1px solid #cbd5e1;
+border-radius:6px;
+font:inherit;
+background:var(--white);
+color:var(--ink);
+}
+textarea{min-height:95px;resize:vertical}
+input:focus,select:focus,textarea:focus{
+outline:2px solid #1769aa55;
+border-color:var(--blue);
+}
+.note{font-size:12px;color:var(--muted)}
+.check{
+display:flex;
+align-items:flex-start;
+gap:9px;
+}
+.check input{width:auto;margin-top:4px}
+.status{
+display:none;
+margin-top:13px;
+padding:12px;
+border-radius:7px;
+font-size:13px;
+}
+.status.show{display:block}
+.status.ok{background:#e5f5eb;color:#17633a}
+.status.err{background:#fff0ed;color:#923b27}
+
+/* CONTACT */
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:22px;
+}
+.contact-card{
+background:var(--light);
+padding:25px;
+border-radius:11px;
+}
+.contact-card h3{margin-bottom:15px}
+.contact-card p{
+font-size:14px;
+color:var(--muted);
+margin:12px 0;
+}
+
+/* FOOTER */
+footer{
+background:#091d30;
+color:#dce6ef;
+padding:38px 0 16px;
+}
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:25px;
+}
+footer h3,footer h4{color:var(--gold);margin-bottom:12px}
+footer p,footer a{font-size:13px}
+footer a{display:block;margin:7px 0}
+.copyright{
+border-top:1px solid #29445a;
+margin-top:25px;
+padding-top:15px;
+font-size:12px;
+color:#adbdca;
+}
+
+/* PROGRAMME MODAL */
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#061827cc;
+z-index:60;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+background:var(--white);
+color:var(--ink);
+border-radius:12px;
+max-width:550px;
+width:100%;
+padding:24px;
+max-height:85vh;
+overflow:auto;
+}
+.modal-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:15px;
+}
+.modal-head h3{color:var(--ink)}
+.close{
+background:var(--light);
+border:0;
+padding:9px 13px;
+border-radius:6px;
+cursor:pointer;
+color:var(--ink);
+}
+#modalContent p{margin:10px 0;color:var(--muted);font-size:14px}
+
+/* MOBILE */
+@media(max-width:900px){
+nav{gap:8px}
+nav a{font-size:11px}
+.grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+.menu-btn{display:block}
+nav{
+display:none;
+position:absolute;
+top:76px;
+left:0;
+right:0;
+background:var(--navy);
+padding:15px 5%;
+flex-direction:column;
+align-items:stretch;
+}
+nav.open{display:flex}
+nav a{
+font-size:14px;
+padding:9px;
+border-bottom:1px solid #38516a;
+}
+.about-grid,.admission-grid,.contact-grid{
+grid-template-columns:1fr;
+}
+.values{grid-template-columns:repeat(2,1fr)}
+.faculties,.fee-grid{grid-template-columns:1fr 1fr}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.footer-grid{grid-template-columns:1fr}
+.about-photo{height:270px}
+.hero{min-height:460px}
+}
+@media(max-width:460px){
+.grid,.faculties,.fee-grid{grid-template-columns:1fr}
+.brand{font-size:14px}
+.topline{font-size:10px}
+.btn.outline{margin-left:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topline">
+<div class="wrap">
+<span>CRESTFIELD UNIVERSITY | LEARN HERE. LEAD ANYWHERE.</span>
+<span>Monday - Friday | 8:00 AM - 5:00 PM</span>
+</div>
+</div>
+
+<!-- HEADER -->
+<header>
+<div class="wrap nav">
+
+<a class="brand" href="#home">
+<span class="crest">CU</span>
+<span>
+CRESTFIELD UNIVERSITY
+<small>KNOWLEDGE • CHARACTER • SERVICE</small>
+</span>
+</a>
+
+<nav id="mainNav">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#campus">Campus Life</a>
+<a href="#programmes">Programmes</a>
+<a href="#tuition">Tuition</a>
+<a href="#admissions">Admissions</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="nav-actions">
+<button class="icon-btn" id="themeBtn" type="button">◐</button>
+<button class="menu-btn" id="menuBtn" type="button">☰</button>
+</div>
+
+</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="wrap hero-content">
+<div class="kicker">January and August Intakes</div>
+<h1>Learn Here.<br>Lead Anywhere.</h1>
+<p>
+Welcome to Crestfield University. Discover quality education,
+practical skills, research and innovation in a supportive
+learning environment.
+</p>
+<a href="#admissions" class="btn">Apply for Admission</a>
+<a href="#programmes" class="btn outline">Explore Programmes</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">About Us</div>
+<h2>Discover Crestfield University</h2>
+<p>Building knowledge, developing skills and preparing responsible leaders.</p>
+</div>
+
+<div class="about-grid">
+<img class="about-photo"
+src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1100&q=85"
+alt="University building">
+
+<div class="info-panel">
+<h3>Welcome to Crestfield University</h3>
+<p>
+Crestfield University is presented as a higher-learning institution
+committed to quality education, professional development and
+responsible leadership.
+</p>
+
+<h3>Our Vision</h3>
+<p>
+To be a recognised centre of academic excellence, innovation
+and responsible leadership.
+</p>
+
+<h3>Our Mission</h3>
+<p>
+To provide relevant education that develops knowledge,
+practical skills and a spirit of service to society.
+</p>
+</div>
+</div>
+
+<h3 style="text-align:center;margin:35px 0 15px">Our Core Values</h3>
+
+<div class="values">
+<div class="value">Integrity</div>
+<div class="value">Excellence</div>
+<div class="value">Respect</div>
+<div class="value">Innovation</div>
+<div class="value">Accountability</div>
+</div>
+
+<h3 style="text-align:center;margin:35px 0 15px">Our Faculties</h3>
+
+<div class="faculties">
+<div class="faculty">
+<strong>Business and Management</strong>
+<p>Business, administration and entrepreneurship.</p>
+</div>
+<div class="faculty">
+<strong>Computing and Technology</strong>
+<p>Computing, information technology and digital skills.</p>
+</div>
+<div class="faculty">
+<strong>Education</strong>
+<p>Teaching, learning and educational practice.</p>
+</div>
+<div class="faculty">
+<strong>Health Sciences</strong>
+<p>Public and community health studies.</p>
+</div>
+<div class="faculty">
+<strong>Science and Environment</strong>
+<p>Science, conservation and sustainability.</p>
+</div>
+<div class="faculty">
+<strong>Social Sciences</strong>
+<p>People, communities and society.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- CAMPUS LIFE -->
+<section class="soft" id="campus">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Campus Life</div>
+<h2>Learning, Friendship and Opportunity</h2>
+<p>Experience academic learning, technology and student activities.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="Students learning together">
+<div class="card-body">
+<h3>Student Community</h3>
+<p>Students share ideas, learn together and build friendships.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=85" alt="Students working together">
+<div class="card-body">
+<h3>Teamwork and Activities</h3>
+<p>Develop communication, cooperation and leadership skills.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Students using computers">
+<div class="card-body">
+<h3>Digital Learning</h3>
+<p>Use technology and digital resources to support education.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROGRAMMES -->
+<section id="programmes">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Study With Us</div>
+<h2>Our Academic Programmes</h2>
+<p>Select a programme to view its details.</p>
+</div>
+
+<div class="grid" id="programmeGrid"></div>
+
+<div class="info-panel" style="margin-top:20px">
+<strong>Study Modes:</strong> Regular and Weekend.
+<br>
+<strong>Available Intakes:</strong> January and August.
+</div>
+
+</div>
+</section>
+
+<!-- TUITION -->
+<section class="soft" id="tuition">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Fees Information</div>
+<h2>Tuition Fees</h2>
+<p>Tuition fees per academic year.</p>
+</div>
+
+<div class="fee-grid">
+
+<div class="fee">
+<h3>Certificate / Diploma</h3>
+<div class="amount">UGX 1,800,000</div>
+<p>Per academic year</p>
+</div>
+
+<div class="fee">
+<h3>Bachelor's Degree</h3>
+<div class="amount">UGX 2,600,000</div>
+<p>Per academic year</p>
+</div>
+
+<div class="fee">
+<h3>Master's Degree</h3>
+<div class="amount">UGX 3,900,000</div>
+<p>Per academic year</p>
+</div>
+
+</div>
+
+<p class="note" style="text-align:center;margin-top:15px">
+Other charges and official payment instructions should be confirmed
+with the Admissions Office.
+</p>
+
+</div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Join Crestfield</div>
+<h2>Admissions and Online Application</h2>
+<p>Complete the application form to apply for your preferred programme.</p>
+</div>
+
+<div class="admission-grid">
+
+<aside class="requirements">
+
+<h3>Application Requirements</h3>
+<p>Applicants should prepare the following documents:</p>
+
+<ul>
+<li>Previous academic certificates or results slips.</li>
+<li>Identification document or birth certificate.</li>
+<li>Recent passport-size photograph.</li>
+<li>Academic transcripts where applicable.</li>
+<li>Other documents required for the selected programme.</li>
+</ul>
+
+<h3>Study Arrangements</h3>
+<ul>
+<li>Regular study mode.</li>
+<li>Weekend study mode.</li>
+<li>January intake.</li>
+<li>August intake.</li>
+</ul>
+
+<h3>Tuition Fees</h3>
+<p>
+Certificate / Diploma: UGX 1,800,000<br>
+Bachelor's Degree: UGX 2,600,000<br>
+Master's Degree: UGX 3,900,000
+</p>
+
+<p style="margin-top:15px">
+Obtain official payment instructions directly from the university.
+Do not send money through this demonstration website.
+</p>
+
+</aside>
+
+<form id="applicationForm">
+
+<h3 style="margin-bottom:18px">Student Application Form</h3>
+
+<div class="form-grid">
+
+<div class="field">
+<label for="firstName">First Name *</label>
+<input id="firstName" name="firstName" required>
+</div>
+
+<div class="field">
+<label for="lastName">Last Name *</label>
+<input id="lastName" name="lastName" required>
+</div>
+
+<div class="field">
+<label for="dob">Date of Birth *</label>
+<input type="date" id="dob" name="dob" required>
+</div>
+
+<div class="field">
+<label for="gender">Gender *</label>
+<select id="gender" name="gender" required>
+<option value="">Select Gender</option>
+<option>Female</option>
+<option>Male</option>
+<option>Prefer not to say</option>
+</select>
+</div>
+
+<div class="field">
+<label for="email">Email Address *</label>
+<input type="email" id="email" name="email" required>
+</div>
+
+<div class="field">
+<label for="phone">Telephone Number *</label>
+<input type="tel" id="phone" name="phone" required>
+</div>
+
+<div class="field">
+<label for="level">Programme Level *</label>
+<select id="level" name="level" required>
+<option value="">Select Level</option>
+<option>Certificate</option>
+<option>Diploma</option>
+<option>Bachelor's Degree</option>
+<option>Master's Degree</option>
+</select>
+</div>
+
+<div class="field">
+<label for="programme">Programme of Study *</label>
+<select id="programme" name="programme" required>
+<option value="">Select Programme</option>
+</select>
+</div>
+
+<div class="field">
+<label for="mode">Study Mode *</label>
+<select id="mode" name="mode" required>
+<option value="">Select Mode</option>
+<option>Regular</option>
+<option>Weekend</option>
+</select>
+</div>
+
+<div class="field">
+<label for="intake">Intake *</label>
+<select id="intake" name="intake" required>
+<option value="">Select Intake</option>
+<option>January</option>
+<option>August</option>
+</select>
+</div>
+
+<div class="field full">
+<label for="school">Previous School / Institution *</label>
+<input id="school" name="school" required>
+</div>
+
+<div class="field full">
+<label for="address">Residential Address *</label>
+<input id="address" name="address" required>
+</div>
+
+<div class="field full">
+<label for="reason">Why Do You Want to Join Crestfield University? *</label>
+<textarea id="reason" name="reason" minlength="30" required placeholder="Write at least 30 characters"></textarea>
+<span class="note">Minimum 30 characters.</span>
+</div>
+
+<div class="field full">
+<label class="check">
+<input type="checkbox" required>
+<span>I confirm that the information provided is correct.</span>
+</label>
+</div>
+
+<div class="field full">
+<button class="btn" type="submit">Submit Application</button>
+<span class="note">
+Demonstration form: applications are not transmitted or stored.
+</span>
+</div>
+
+</div>
+
+<div id="applicationStatus" class="status" role="status"></div>
+
+</form>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="soft" id="contact">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Get In Touch</div>
+<h2>Contact Crestfield University</h2>
+<p>Contact our office or send us a message.</p>
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-card">
+<h3>Contact Information</h3>
+
+<p><strong>Address:</strong><br>
+Crestfield University Main Campus, Uganda</p>
+
+<p><strong>Email:</strong><br>
+admissions@crestfielduniversity.ac.ug</p>
+
+<p><strong>Telephone:</strong><br>
++256 700 000 000</p>
+
+<p><strong>Opening Hours:</strong><br>
+Monday - Friday<br>
+8:00 AM - 5:00 PM</p>
+
+<p class="note">
+These are sample coursework contact details.
+Replace them if official contact details are provided.
+</p>
+
+</div>
+
+<form id="contactForm">
+
+<h3 style="margin-bottom:15px">Send Us a Message</h3>
+
+<div class="form-grid">
+
+<div class="field full">
+<label for="cname">Your Name *</label>
+<input id="cname" required>
+</div>
+
+<div class="field full">
+<label for="cemail">Email Address *</label>
+<input id="cemail" type="email" required>
+</div>
+
+<div class="field full">
+<label for="subject">Subject *</label>
+<input id="subject" required>
+</div>
+
+<div class="field full">
+<label for="contactMessage">Message *</label>
+<textarea id="contactMessage" minlength="30" required placeholder="Write at least 30 characters"></textarea>
+<span class="note">Minimum 30 characters.</span>
+</div>
+
+<div class="field full">
+<button class="btn" type="submit">Send Message</button>
+</div>
+
+</div>
+
+<div id="contactStatus" class="status" role="status"></div>
+
+</form>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="wrap">
+
+<div class="footer-grid">
+
+<div>
+<h3>CRESTFIELD UNIVERSITY</h3>
+<p>Learn Here. Lead Anywhere.</p>
+<p>Knowledge, Character and Service.</p>
+</div>
+
+<div>
+<h4>Explore</h4>
+<a href="#about">About Us</a>
+<a href="#campus">Campus Life</a>
+<a href="#programmes">Programmes</a>
+<a href="#tuition">Tuition Fees</a>
+</div>
+
+<div>
+<h4>Admissions</h4>
+<a href="#admissions">Apply Online</a>
+<a href="#contact">Contact Us</a>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 Crestfield University. All Rights Reserved.
+</div>
+
+</div>
+</footer>
+
+<!-- PROGRAMME DETAILS POPUP -->
+<div class="modal" id="programmeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+<div class="modal-box">
+
+<div class="modal-head">
+<h3 id="modalTitle">Programme Details</h3>
+<button class="close" id="closeModal" type="button">Close</button>
+</div>
+
+<div id="modalContent"></div>
+
+</div>
+</div>
+
+<script>
+
+/* PROGRAMME INFORMATION */
+
+const programmes = [
+
+{
+name:"Bachelor of Business Administration",
+faculty:"Business and Management",
+level:"Bachelor's Degree",
+duration:"3 years",
+detail:"Business management, entrepreneurship, accounting, marketing and organisational leadership."
+},
+
+{
+name:"Bachelor of Computer Science",
+faculty:"Computing and Technology",
+level:"Bachelor's Degree",
+duration:"3 years",
+detail:"Programming, databases, computer networks, software development and computer systems."
+},
+
+{
+name:"Bachelor of Information Technology",
+faculty:"Computing and Technology",
+level:"Bachelor's Degree",
+duration:"3 years",
+detail:"Information systems, IT support, networking and digital solutions."
+},
+
+{
+name:"Bachelor of Education",
+faculty:"Education",
+level:"Bachelor's Degree",
+duration:"3 years",
+detail:"Teaching methods, curriculum development, classroom practice and educational assessment."
+},
+
+{
+name:"Bachelor of Public Health",
+faculty:"Health Sciences",
+level:"Bachelor's Degree",
+duration:"3 years",
+detail:"Health promotion, disease prevention, community health and public health research."
+},
+
+{
+name:"Bachelor of Environmental Science",
+faculty:"Science and Environment",
+level:"Bachelor's Degree",
+duration:"3 years",
+detail:"Environmental management, conservation and sustainability."
+},
+
+{
+name:"Diploma in Business Studies",
+faculty:"Business and Management",
+level:"Diploma",
+duration:"2 years",
+detail:"Business operations, office administration, marketing and basic accounting."
+},
+
+{
+name:"Diploma in Information Technology",
+faculty:"Computing and Technology",
+level:"Diploma",
+duration:"2 years",
+detail:"Computer applications, programming fundamentals, networking and information systems."
+},
+
+{
+name:"Diploma in Education",
+faculty:"Education",
+level:"Diploma",
+duration:"2 years",
+detail:"Foundations of education, teaching methods and learner assessment."
+},
+
+{
+name:"Diploma in Community Health",
+faculty:"Health Sciences",
+level:"Diploma",
+duration:"2 years",
+detail:"Community health education, health promotion and disease prevention."
+},
+
+{
+name:"Certificate in Business Administration",
+faculty:"Business and Management",
+level:"Certificate",
+duration:"1 year",
+detail:"Office practice, customer care, entrepreneurship and business communication."
+},
+
+{
+name:"Certificate in Computer Applications",
+faculty:"Computing and Technology",
+level:"Certificate",
+duration:"1 year",
+detail:"Computer basics, word processing, spreadsheets, presentations and internet use."
+}
+
+];
+
+
+/* DISPLAY PROGRAMME CARDS */
+
+const programmeGrid=document.getElementById("programmeGrid");
+
+programmeGrid.innerHTML=programmes.map((p,i)=>`
+
+<article class="card">
+<div class="card-body">
+
+<span class="tag">${p.level}</span>
+
+<h3 style="margin-top:12px">${p.name}</h3>
+
+<p>${p.faculty}</p>
+
+<p><strong>Duration:</strong> ${p.duration}</p>
+
+<button class="text-btn" type="button" onclick="showProgramme(${i})">
+View Programme Details →
+</button>
+
+</div>
+</article>
+
+`).join("");
+
+
+/* APPLICATION PROGRAMME DROPDOWN */
+
+const programmeSelect=document.getElementById("programme");
+
+programmeSelect.innerHTML=
+'<option value="">Select Programme</option>'+
+programmes.map(p=>`<option value="${p.name}">${p.name}</option>`).join("");
+
+
+/* PROGRAMME POPUP */
+
+function showProgramme(i){
+
+const p=programmes[i];
+
+document.getElementById("modalTitle").textContent=p.name;
+
+document.getElementById("modalContent").innerHTML=`
+
+<p><strong>Faculty:</strong> ${p.faculty}</p>
+
+<p><strong>Programme Level:</strong> ${p.level}</p>
+
+<p><strong>Duration:</strong> ${p.duration}</p>
+
+<p><strong>Programme Description:</strong> ${p.detail}</p>
+
+<p><strong>Study Modes:</strong> Regular and Weekend, subject to availability.</p>
+
+<p><strong>Intakes:</strong> January and August.</p>
+
+<a class="btn" href="#admissions" onclick="closeProgramme()">Apply Now</a>
+
+`;
+
+document.getElementById("programmeModal").classList.add("show");
+
+}
+
+function closeProgramme(){
+
+document.getElementById("programmeModal").classList.remove("show");
+
+}
+
+document.getElementById("closeModal").addEventListener("click",closeProgramme);
+
+document.getElementById("programmeModal").addEventListener("click",function(e){
+
+if(e.target.id==="programmeModal")closeProgramme();
+
+});
+
+document.addEventListener("keydown",function(e){
+
+if(e.key==="Escape")closeProgramme();
+
+});
+
+
+/* MOBILE MENU */
+
+const menuBtn=document.getElementById("menuBtn");
+const mainNav=document.getElementById("mainNav");
+
+menuBtn.addEventListener("click",function(){
+
+const open=mainNav.classList.toggle("open");
+
+menuBtn.textContent=open?"✕":"☰";
+
+menuBtn.setAttribute("aria-expanded",open?"true":"false");
+
+});
+
+mainNav.querySelectorAll("a").forEach(link=>{
+
+link.addEventListener("click",function(){
+
+mainNav.classList.remove("open");
+
+menuBtn.textContent="☰";
+
+menuBtn.setAttribute("aria-expanded","false");
+
+});
+
+});
+
+
+/* DARK MODE */
+
+document.getElementById("themeBtn").addEventListener("click",function(){
+
+document.body.classList.toggle("dark");
+
+});
+
+
+/* DATE OF BIRTH */
+
+const dob=document.getElementById("dob");
+
+dob.max=new Date().toISOString().slice(0,10);
+
+
+/* FORM FEEDBACK */
+
+function feedback(id,message,type){
+
+const element=document.getElementById(id);
+
+element.textContent=message;
+
+element.className="status show "+type;
+
+}
+
+
+/* ONLINE APPLICATION */
+
+document.getElementById("applicationForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const form=e.currentTarget;
+
+if(!form.reportValidity()){
+
+feedback("applicationStatus","Please complete all required fields correctly.","err");
+
+return;
+
+}
+
+if(document.getElementById("reason").value.trim().length<30){
+
+feedback("applicationStatus","Please write at least 30 characters in your explanation.","err");
+
+return;
+
+}
+
+feedback(
+"applicationStatus",
+"Application completed successfully! This is a demonstration website. Your application has not been transmitted or stored.",
+"ok"
+);
+
+form.reset();
+
+});
+
+
+/* CONTACT MESSAGE */
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const form=e.currentTarget;
+
+if(!form.reportValidity()){
+
+feedback("contactStatus","Please complete all required fields correctly.","err");
+
+return;
+
+}
+
+const name=document.getElementById("cname").value.trim();
+
+const email=document.getElementById("cemail").value.trim();
+
+const subject=document.getElementById("subject").value.trim();
+
+const message=document.getElementById("contactMessage").value.trim();
+
+if(message.length<30){
+
+feedback("contactStatus","Please write at least 30 characters in your message.","err");
+
+return;
+
+}
+
+const mailto=
+"mailto:admissions@crestfielduniversity.ac.ug"+
+"?subject="+encodeURIComponent(subject)+
+"&body="+encodeURIComponent(
+"Name: "+name+
+"\nEmail: "+email+
+"\n\n"+message
+);
+
+feedback(
+"contactStatus",
+"Your message has been prepared. Your email application will open. Press Send there to deliver the message.",
+"ok"
+);
+
+window.location.href=mailto;
+
+});
+
+</script>
+
+</body>
+</html>
